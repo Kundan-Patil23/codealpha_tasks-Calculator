@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ultimate Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+</head>
+
+<body class="dark">
+
+<div class="particles"></div>
+
+<!-- HISTORY PANEL -->
+<div id="historyPanel" class="history-panel">
+<div class="history-header">
+<span>History</span>
+<button id="clearHistory">Clear</button>
+</div>
+<div id="historyList" class="history-list"></div>
+</div>
+
+<div class="calculator">
+
+<div class="brand-tag">CALC ◈ PRO</div>
+
+<button id="muteBtn" class="mute-btn">🔊</button>
+
+<!-- THEME SWITCH -->
+<div class="theme-switcher">
+<button class="theme-btn dark" data-theme="dark"></button>
+<button class="theme-btn light" data-theme="light"></button>
+<button class="theme-btn neon" data-theme="neon"></button>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+
+<button id="toggleSci" class="btn-sci-toggle">
+⚛ Scientific
+</button>
+
+<button id="historyToggle" class="history-btn">
+🕒
+</button>
+
+</div>
+
+<!-- EXPRESSION INPUT -->
+<div class="expr-box">
+<div id="exprHighlight" class="expr-highlight"></div>
+<input id="exprInput" class="expr-input"
+placeholder="Type expression... e.g. 5+(3*2)">
+<div id="exprPreview" class="expr-preview"></div>
+</div>
+
+<!-- DISPLAY -->
+<div class="display">
+<div class="expression" id="expression"></div>
+<div class="result" id="result">0</div>
+</div>
+
+<!-- SCIENTIFIC PANEL -->
+<div class="scientific hidden" id="sciPanel">
+
+<button class="btn btn-op" data-action="func" data-func="sin">sin</button>
+<button class="btn btn-op" data-action="func" data-func="cos">cos</button>
+<button class="btn btn-op" data-action="func" data-func="tan">tan</button>
+<button class="btn btn-op" data-action="func" data-func="sqrt">√</button>
+
+<button class="btn btn-op" data-action="func" data-func="log">log</button>
+<button class="btn btn-op" data-action="func" data-func="ln">ln</button>
+<button class="btn btn-op" data-action="func" data-func="square">x²</button>
+<button class="btn btn-op" data-action="func" data-func="pow">xⁿ</button>
+
+<button class="btn btn-op" data-action="const" data-val="pi">π</button>
+<button class="btn btn-op" data-action="const" data-val="e">e</button>
+<button class="btn btn-op" data-action="paren" data-val="(">(</button>
+<button class="btn btn-op" data-action="paren" data-val=")">)</button>
+
+<button class="btn btn-op" data-action="factorial">n!</button>
+
+</div>
+
+<!-- CALCULATOR BUTTONS -->
+<div class="buttons">
+
+<button class="btn" data-action="clear">AC</button>
+<button class="btn" data-action="sign">±</button>
+<button class="btn" data-action="percent">%</button>
+<button class="btn btn-op" data-action="operator" data-op="÷">÷</button>
+
+<button class="btn" data-action="num" data-val="7">7</button>
+<button class="btn" data-action="num" data-val="8">8</button>
+<button class="btn" data-action="num" data-val="9">9</button>
+<button class="btn btn-op" data-action="operator" data-op="×">×</button>
+
+<button class="btn" data-action="num" data-val="4">4</button>
+<button class="btn" data-action="num" data-val="5">5</button>
+<button class="btn" data-action="num" data-val="6">6</button>
+<button class="btn btn-op" data-action="operator" data-op="−">−</button>
+
+<button class="btn" data-action="num" data-val="1">1</button>
+<button class="btn" data-action="num" data-val="2">2</button>
+<button class="btn" data-action="num" data-val="3">3</button>
+<button class="btn btn-op" data-action="operator" data-op="+">+</button>
+
+<button class="btn" data-action="backspace">⌫</button>
+<button class="btn btn-zero" data-action="num" data-val="0">0</button>
+<button class="btn" data-action="dot">.</button>
+
+<button class="btn btn-eq" data-action="equals">=</button>
+
+</div>
+
+</div>
+
+<audio id="sndClick"></audio>
+<audio id="sndOp"></audio>
+<audio id="sndEq"></audio>
+<audio id="sndErr"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
